@@ -24,5 +24,5 @@ Properties of this resolved object include:
 1. `success` - indicates the success of the addend action
 2. `inPowerChart` - indicates whether or not the call to this function was made in the _PowerChart_ context.
 
-# Discern Native Function
+# Discern Native Implementation Details
 `addAdendumToDocumentAsync` leverages the `DiscernObjectFactory` Discern native function to access the `DYNDOC` Discern COM object.  The method called is `ModifyExistingDocumentByEventId`. 
