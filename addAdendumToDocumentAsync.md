@@ -1,5 +1,3 @@
-# `addAdendumToDocumentAsync`
-
 Add an addendum to an existing document for a given patient and encounter using the DYNDOC Discern COM object. Of note, Cerner PowerChart refers the "addendum" action with the "modify" terminology.
 
 # Function Signature
