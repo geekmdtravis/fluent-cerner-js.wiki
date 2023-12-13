@@ -33,7 +33,7 @@ Properties of this resolved object include:
 - `success` - indicates the success of the addend action
 - `inPowerChart` - indicates whether or not the call to this function was made in the PowerChart context.
 
-# Throws
+# Rejects
 
 While a TypeScript implementation will get the benefit of type safety to inform the compiler that only two creation methods are allowed (`by workflow` and `by reference template`), an `Error` will be thrown when an unsupported method is provided.
 
