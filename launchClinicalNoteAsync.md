@@ -3,7 +3,7 @@ Launches a clinical note in PowerChart inheriting the preferences of the compone
 # Function Signature
 
 ```typescript
-launchClinicalNoteAsync = async (
+const launchClinicalNoteAsync = async (
   patientId: number,
   encounterId: number,
   eventIds: Array<number>,
