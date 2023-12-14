@@ -1,3 +1,5 @@
+Note: under consideration for breaking into two different functions which handle the `new` and `existing` cases implicitly.
+
 # Function Signature
 ```typescript
 const launchPowerNoteAsync = async (
