@@ -31,5 +31,5 @@ Properties of this resolved object include:
 # Discern Native Implementation Details
 `launchPowerFormAsync` implements the `MPAGES_EVENT` Discern native function with the `POWERFORM` directive. 
 
-# PowerForm vs PowerNote
+# PowerForm vs PowerNote vs Document
 TODO: Information differentiating these two PowerChart objects will be provided here. 
