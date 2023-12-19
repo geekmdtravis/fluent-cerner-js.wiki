@@ -38,7 +38,7 @@ Properties of this resolved object include:
 export type Order = {
   id: number;
   action: OrderAction;
-  opts?: OrderStrOpts;
+  opts?: OrderOpts;
 };
 ```
 
@@ -60,7 +60,7 @@ type OrderAction =
   | 'suspend';
 ```
 
-## `OrderStrOpts`
+## `OrderOpts`
 ```typescript
 type OrderStrOpts = {
   nomenclatureIds?: Array<number>;
