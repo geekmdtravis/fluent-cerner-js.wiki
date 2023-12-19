@@ -29,7 +29,53 @@ Properties of this resolved object include:
 - `ordersPlaced` - an array of orders that were successfully placed; each order object includes the properties `name` (order name), `oid` (order identification number), and `display` (display string) of the order.
 
 # Rejects
+1. Throws an `Error` if no orders are provided and the function is called.
+2. Throws a `SyntaxError` if an order is provided but is not of neither the `StandaloneOrder` type nor the `PowerPlanOrder` type. 
 
+# Function-Specific Types
 
+## `PowerOrdersMOEWFlags`
+```typescript
+type PowerOrdersMOEWFlags =
+  | 'add rx to filter'
+  | 'allow only inpatient and outpatient orders'
+  | 'allow power plan doc'
+  | 'allow power plans'
+  | 'allow regimen'
+  | 'disable auto search'
+  | 'disallow EOL'
+  | 'documented meds only'
+  | 'read only'
+  | 'show demographics' 
+  | 'show diag and probs'
+  | 'show list details'
+  | 'show med rec' 
+  | 'show nav tree'
+  | 'show order profile'
+  | 'show orders search'
+  | 'show refresh and print buttons'
+  | 'show related res'
+  | 'show scratchpad'
+  | 'sign later';
+```
+
+## `StandaloneOrder`
+```typescript
+type StandaloneOrder = {
+  synonymId: number;
+  origination: 'inpatient order' | 'prescription order';
+  sentenceId?: number;
+};
+```
+### Properties
+- `synonymId` - the synonym identifier for the order type
+- `origination` - the origination of the order
+    - `'inpatient order'`
+    - `'prescription order'`
+- `sentenceId` - (optional) the sentence identifier for which specific order sentence to associate with the order so the user doesn't have to provide on
+
+## `PowerPlanOrder`
+- `pathwayCatalogId` - the pathway catalog identifier, an analog to a synonym id, for the PowerPlan to initiate.
+- `personalizedPlanId` - the 
 # `submitOrdersAsync` vs `submitPowerOrdersAsync`
 Warning, there is quite a bit of overlap between `submitOrdersAsync` and `submitPowerOrdersAsync`, but unfortunately we've not yet come up with a simple solution for reducing this to one function. In short, the underlying COM object powering `submitPowerOrdersAsync` can do almost all things that the underlying Discern Native function `MPAGES_EVENT` with the `ORDERS` directive can do plus create Power Orders, however it does not support including nomenclature identifiers (a means of associating an order to a diagnosis or diagnoses) in the order. As such, we've chosen to keep both methods of submitting orders. Specifically, this method (`submitPowerOrdersAsync`) may be used preferentially when a developer wants to submit Power Orders with a silent sign flag.
