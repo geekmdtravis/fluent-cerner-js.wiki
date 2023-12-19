@@ -75,7 +75,27 @@ type StandaloneOrder = {
 - `sentenceId` - (optional) the sentence identifier for which specific order sentence to associate with the order so the user doesn't have to provide on
 
 ## `PowerPlanOrder`
+```typescript
+type PowerPlanOrder = {
+  pathwayCatalogId: number;
+  personalizedPlanId?: number;
+  diagnosisIds?: Array<number>;
+};
+```
 - `pathwayCatalogId` - the pathway catalog identifier, an analog to a synonym id, for the PowerPlan to initiate.
-- `personalizedPlanId` - the 
+- `personalizedPlanId` - the personalized plan identifier, an analog to a sentence id, for the personalized PowerPlan variant to initiate.
+- `diagnosisIds` - the list of diagnoses that should be associated with the order; please note this is different from a nomenclature identifier in that a diagnosis identifier represents a diagnosis listed in the patients chart and nomenclature identifiers will not work here.
+
+## `SubmissionOpts`
+```typescript
+type SubmissionOpts = {
+  signSilently: boolean;
+  interactionChecking: boolean;
+};
+```
+### Properties
+- `signSilently` - indicates whether or not the scratchpad should attempt to sign the orders silently as opposed to launching the MOEW. If this fails, the MOEW will launch; default to `false`.
+- `interactionChecking` - indicates whether or not the scratchpad should attempt interaction checking; defaults to `true`. 
+
 # `submitOrdersAsync` vs `submitPowerOrdersAsync`
 Warning, there is quite a bit of overlap between `submitOrdersAsync` and `submitPowerOrdersAsync`, but unfortunately we've not yet come up with a simple solution for reducing this to one function. In short, the underlying COM object powering `submitPowerOrdersAsync` can do almost all things that the underlying Discern Native function `MPAGES_EVENT` with the `ORDERS` directive can do plus create Power Orders, however it does not support including nomenclature identifiers (a means of associating an order to a diagnosis or diagnoses) in the order. As such, we've chosen to keep both methods of submitting orders. Specifically, this method (`submitPowerOrdersAsync`) may be used preferentially when a developer wants to submit Power Orders with a silent sign flag.
