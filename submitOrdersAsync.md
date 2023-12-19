@@ -70,6 +70,17 @@ type OrderStrOpts = {
 };
 ```
 
+### Properties
+- `nomenclatureIds` - (optional) an array of identifiers which are internally associated with diagnoses in the Cerner databases. 
+- `orderSentenceId` - (optional) an identifier which gives a specific order sentence to any given order so that the user does not need to select one from a list of available order sentences.
+- `interactionCheck` - (optional) when to check for interactions in the orders.
+    - `'on sign'`
+    - `'default'`
+- `origination` - the origination of the order
+    - `'satellite'`
+    - `'prescription'`
+    - `'normal'`
+
 ## `SubmitOrderAsyncOpts`
 ```typescript
 type SubmitOrderAsyncOpts = {
@@ -80,6 +91,19 @@ type SubmitOrderAsyncOpts = {
 };
 ```
 
+### Properties
+- `targetTab` - (optional) the tab to target when the MOEW is launched (if it is launched)
+    - `'orders'` - orders page with power orders disabled
+    - `'power orders'` - orders page with power orders enabled.
+    - `'medications'` - medications page with power orders disabled.
+    - `'power medications' - medications page with power orders enabled.
+- `launchView` - (optional) the view page to land on when the MOEW is launched (if it is launched)
+    - `'search'` - launch with the search view open.
+    - `'profile'` - launch with the profile view open.
+    - `'signature'` - launch to the signature view. 
+
+Be wary, we have observed inconsistent behavior when selecting `targetTab` options that include enabling power orders. Specifically, we've observed the inability to reliably submit a series of orders in sequence due to some unknown implementation failure on the PowerChart side. We cannot confirm this happens in all systems and with all PowerChart versions.  In general, you may wan to experiment with different `targetTab` and `launchView` settings as it appears some settings either might not work in combination (not documented by Cerner) or disabled without rendering informative errors in Powerchart. 
+
 ## `SubmitOrderAsyncReturn`
 ```typescript
 type SubmitOrderAsyncReturn = MPageEventReturn & {
@@ -88,6 +112,12 @@ type SubmitOrderAsyncReturn = MPageEventReturn & {
   ordersPlaced: Array<{ name: string; oid: number; display: string }> | null;
 };
 ```
+
+### Properties
+- `patientId` - The patient identifier associated with the orders to be submit.
+- `encounterId` - The encounter identifier associated with the encounters to be submit. Please see the warning below regarding multiple open encounters!
+- `orders` - an array of `Order` objects which indicate the order action to take along with the identifier for that order action. 
+- `opts` - (optional) options relate dot the order submission event. 
 
 ## `SubmitOrderAsyncStatus`
 ```typescript
