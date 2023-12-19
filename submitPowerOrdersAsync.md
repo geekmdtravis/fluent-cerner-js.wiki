@@ -1,4 +1,4 @@
-Submit orders, including Power Orders, for a given user and encounter. This method of order submission lacks the ability to directly associate orders with nomenclature identifiers, which can be used to associate an order with a diagnosis. We have a basic framework in place to handle this in the future, but no timeline in which we'll handle this implementation. Please see the note below on `submitOrdersAsync` vs `submitPowerOrdersAsync`.
+Submit orders, including Power Orders, for a given user and encounter. This method of order submission lacks the ability to directly associate orders with nomenclature identifiers with either regular standalone orders or PowerPlan orders. Reminder, nomenclature identifiers can associate any given diagnosis (not necessarily associated with the patients chart) with an order. It does, however, support the association of diagnosis identifiers with PowerPlan orders. That is, a given PowerPlan order can be associated with one or more identifier values associated with a diagnosis in the patients chart. We have a basic framework in place to begin merging the functionality of `submitPowerOrdersAsync` and `submitOrdersAsync` in the future, but it will be complex and we have no timeline in which we'll handle this implementation. Please see the note below on `submitOrdersAsync` vs `submitPowerOrdersAsync`.
 
 # Function Signature
 ```typescript
@@ -99,3 +99,16 @@ type SubmissionOpts = {
 
 # `submitOrdersAsync` vs `submitPowerOrdersAsync`
 Warning, there is quite a bit of overlap between `submitOrdersAsync` and `submitPowerOrdersAsync`, but unfortunately we've not yet come up with a simple solution for reducing this to one function. In short, the underlying COM object powering `submitPowerOrdersAsync` can do almost all things that the underlying Discern Native function `MPAGES_EVENT` with the `ORDERS` directive can do plus create Power Orders, however it does not support including nomenclature identifiers (a means of associating an order to a diagnosis or diagnoses) in the order. As such, we've chosen to keep both methods of submitting orders. Specifically, this method (`submitPowerOrdersAsync`) may be used preferentially when a developer wants to submit Power Orders with a silent sign flag.
+
+# Discern Native Implementation Details
+`submitPowerOrdersAsync` implements the `DiscernObjectFactory` Discern native function and the `POWERORDERS` COM object. It calls the following methods:
+1. `CreateMOEW`
+2. `AddPowerPlanWithDetails`
+3. `AddNewOrdersToScratchPad`
+4. `SignOrders`
+5. `DisplayMOEW`
+6. `GetXMLOrdersMOEW`
+7. `DestroyMOEW`
+
+# Multiple Open Encounter Warning
+While we've not been able to identify any documentation from Cerner, we've noticed in our own testing that if there are multiple open encounters for a given patient and you're attempting to submit orders from the organizer level that using this method of order submission can lead to an error of unknown etiology where the orders will be directed to the wrong encounter despite properly identifying the destination encounter and passing it as an argument to the function. We have no discovered a fix, so our strategy is to disable ordering via this method from the organization level when multiple encounters are open. Of note, this has been tested almost exclusively via the `MPAGES_EVENT` Discern native function and may not affect this function since it's implementation is different, but please operate with caution when multiple open encounters are present. 
