@@ -6,7 +6,7 @@ const submitPowerOrdersAsync = async (
   patientId: number,
   encounterId: number,
   orders: Array<StandaloneOrder | PowerPlanOrder>,
-  orderOpts?: PowerOrdersOrderOpts,
+  opts?: SubmissionOpts,
   moewFlags?: Array<PowerOrdersMOEWFlags>,
   targetTab?: 'orders tab' | 'medications tab'
 ): Promise<SubmitPowerOrdersReturn>
@@ -15,17 +15,20 @@ const submitPowerOrdersAsync = async (
 1. `patientId` - the patient identifier to associate with the orders placed.
 2. `encounterId`- the encounter identifier to associate with the orders placed.
 3. `orders` - an array of the orders to place, which can be either the `PowerPlanOrder` type or the `StandaloneOrder` type. 
-4. `orderOpts` - (optional)
-5. `moewFlags` - (optional)
-6. `targetTab` - (optional)
+4. `opts` - (optional) options influencing the behavior of the order submission process. 
+5. `moewFlags` - (optional) an array of strings which will enable or disable features of the MOEW (if launched) with respect to
+appearance and behavior.
+6. `targetTab` - (optional) determines which list to target with launching the MOEW (if launched); defaults to the complete order list if not provided.
 
 # Resolves
 `Promise<SubmitPowerOrdersReturn>`
 
 Properties of this resolved object include: 
-- `inPowerChart`
-- `status`
-- `ordersPlaced`
+- `inPowerChart` - indicates whether or not this function was called from within the PowerChart context.
+- `status` - indicates the status of the submission attempt after function call.
+- `ordersPlaced` - an array of orders that were successfully placed; each order object includes the properties `name` (order name), `oid` (order identification number), and `display` (display string) of the order.
+
+# Rejects
 
 
 # `submitOrdersAsync` vs `submitPowerOrdersAsync`
