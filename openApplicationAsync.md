@@ -31,5 +31,56 @@ Properties of this resolved object include:
 1. When the method is either `by solution name` or `by application object` the arguments must array must contain a key-value paired `OpenApplicationArgument` object or an `Error` will be thrown (rejected). 
 2. When the method is not supported (invalid) an `Error` will be thrown (rejected). 
 
+# Function-Specific Types
+
+## `OpenApplicationMode`
+```typescript
+type OpenApplicationMode =
+  | 'by solution name'
+  | 'by application object'
+  | 'by file'
+  | 'by url'
+  | 'by executable';
+```
+
+## `OpenApplicationArgument`
+```typescript
+type OpenApplicationArgument = {
+  argument: string;
+  value: string | number;
+};
+```
+
+### Properties
+- `argument` - The `argument` is the _key_ of the key-value pair to be passed to the function.
+- `value` - The `value` is the _value_ of the key-value pair to be passed to the function. 
+
+### Usage
+Below is the implementation of the wrapper function `openPatientTabAsync`.
+```typescript
+async function openPatientTabAsync(
+  patientId: number,
+  encounterId: number,
+  tab: string
+): Promise<ApplinkReturn> {
+  const args: Array<OpenApplicationArgument> = [
+    {
+      argument: 'PERSONID',
+      value: patientId,
+    },
+    {
+      argument: 'ENCNTRID',
+      value: encounterId,
+    },
+    {
+      argument: 'FIRSTTAB',
+      value: tab,
+    },
+  ];
+
+  return await openApplicationAsync('by executable', '$APP_APPNAME$', args);
+}
+```
+
 # Discern Native Implementation Details
 `openApplicationAsync` implements the `APPLINK` Discern native function. 
