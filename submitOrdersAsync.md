@@ -141,6 +141,16 @@ type MpagesEventOrdersReturnXML = {
 ```
 Note: the `MpagesEventReturnOrderXML` will not be described here as it's only likely to be utilized for debugging and future development. This also largely applies to `MpagesEventOrderReturnXML` itself. 
 
+
+# Usage
+```typescript
+const orders: Order[] = [
+  { action: 'new order', id: 32461245 },
+  { action: 'new order', id: 12341243 },
+];
+const { ordersPlaced } = await submitOrdersAsync(91294, 123424, orders);
+```
+
 # `submitOrdersAsync` vs `submitPowerOrdersAsync`
 Warning, there is quite a bit of overlap between `submitOrdersAsync` and `submitPowerOrdersAsync`, but unfortunately we've not yet come up with a simple solution for reducing this to one function. In short, the underlying COM object powering `submitPowerOrdersAsync` can do almost all things that the underlying Discern Native function `MPAGES_EVENT` with the `ORDERS` directive can do **plus** create _Power Orders_, however it does not support including _nomenclature identifiers_ (a means of associating an order to a diagnosis or diagnoses) in the order. As such, we've chosen to keep both methods of submitting orders. Specifically, this method (`submitOrdersAsync`) may be used preferentially when a developer wants to submit an order with an associated nomenclature id. 
 
