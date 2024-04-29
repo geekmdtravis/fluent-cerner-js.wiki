@@ -15,7 +15,7 @@ async function openApplicationAsync(
     1. `by solution name` - Open an application by the name of the solution. The arguments array must contain a key-value property if this method is indicated.
     2. `by application object` - Open an application by the name of the application object. The arguments array must contain a key-value property if this method is indicated.
     3. `by file` - Open an application by the name of the file.
-    4. `by url` - Open an application by the name of the URL.
+    4. `by url` - Open an we website in your **local** browser. This requires that your Citrix instance be setup to handle server-to-client redirection.
     5. `by executable` - Open an application by the name of the executable.
 2. `target` - The target of the application to open; can be a solution name, application object name, file name, URL, or executable name but the target must match the mode.
 3. `args` - An array of arguments to pass to the application; the arguments will be a key-value pairing object with an `argument` property and a `value` property of type `OpenApplicationArgument`
