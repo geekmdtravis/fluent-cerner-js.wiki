@@ -1,4 +1,4 @@
-Open a website by URL from within PowerChart. Note: This function is a wrapper for `openApplicationAsync` which simplifies the process of opening an website from within the PowerChart context. 
+Attempts to open a website in your **local** web browser. This requires that your Citrix instance be setup to handle server-to-client redirection. This is quite useful as a means of accesing websites that may not be accessible from within the Citrix environment, e.g. those in your local network/intranet.
 
 # Function Signature
 ```typescript
