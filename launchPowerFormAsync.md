@@ -31,5 +31,12 @@ Properties of this resolved object include:
 # Discern Native Implementation Details
 `launchPowerFormAsync` implements the `MPAGES_EVENT` Discern native function with the `POWERFORM` directive. 
 
+**This may be different for your implementation of PowerChart, but as far as we know you can find the `targetId` as follows:**
+|target|cerner table|column|
+|-----|--------------|------|
+|`modify form`| dcp_forms_activity| dcp_forms_activity_id|
+|`view form`|dcp_forms_activity| dcp_forms_activity_id |
+|`new form`| dcp_forms_ref| dcp_forms_ref_id|
+
 # PowerForm vs PowerNote vs Document
 TODO: Information differentiating these two PowerChart objects will be provided here. 
