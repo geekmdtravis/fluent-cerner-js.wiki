@@ -2,12 +2,12 @@ Open a tab at the chart (patient) level in PowerChart. Note: This function is a 
 
 # Function Signature
 ```typescript
-async function openPatientTabAsync(
-  tab: string
-): Promise<ApplinkReturn>
+async function openPatientTabAsync(patientId: number, encounterId: number, tab: string): Promise<ApplinkReturn>
 ```
 # Parameters
-1. `tab` - the name of the patient level tab to open. If there is no match, no navigation will occur.
+1. `patientId` - the pid for the patient whose chart is to be opened.
+2. `encounterId` - the id of the encounter to be targeted.
+3. `tab` - the name of the patient level tab to open. If there is no match, no navigation will occur.
 
 # Resolves
 `Promise<ApplinkReturn>`
