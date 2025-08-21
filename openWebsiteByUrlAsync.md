@@ -23,6 +23,6 @@ If the `url` property does no include the prefix _http://_ or _https://_ to indi
 `openOrganizerTabAsync` implements the `APPLINK` Discern native function. 
 
 ## WARNING ON USAGE
-It has been our experience in our environment that there is a bug in the underlying Discern Native `APPLINK` function that causes URL's with a port declared to be launched in Internet Explorer on the remove VM. So, for example `http://intranetsite/` will launch on host browser, but `http://intranetsite:8080` will launch on remote machine that is hosting the PowerChart instance. 
+It has been our experience in our environment that there is a bug in the underlying Discern Native `APPLINK` function that causes URL's with a port declared to be launched in Internet Explorer on the remote VM rather than the Edge on the host machine, meaning sites without routes on the Cerner side will not load. So, for example `http://intranetsite/` will launch on host browser, but `http://intranetsite:8080` will launch on remote machine that is hosting the PowerChart instance. 
 
 
